@@ -165,7 +165,7 @@ a:focus-visible, button:focus-visible{
   position:relative;
   padding:170px 0 100px;
   background:
-    radial-gradient(900px circle at calc(72% - var(--p, 0) * 22%) 42%, rgba(255,253,250,.75), rgba(255,253,250,0) 62%),
+    radial-gradient(900px circle at 72% 42%, rgba(255,253,250,.75), rgba(255,253,250,0) 62%),
     var(--bg);
   overflow:hidden;
   overflow:clip; /* clip (not hidden) so the sticky hero below can still pin */
@@ -190,7 +190,7 @@ a:focus-visible, button:focus-visible{
 .hero-photo{ position:relative; }
 .hero-ripples{
   position:absolute; left:50%; top:50%; width:min(150%, 640px); aspect-ratio:1;
-  transform:translate(-50%,-50%) scale(calc(1 + var(--p, 0) * .55));
+  transform:translate(-50%,-50%);
   pointer-events:none; z-index:0;
 }
 .hero-ripples span{
@@ -204,11 +204,17 @@ a:focus-visible, button:focus-visible{
 }
 
 /* ---- Pinned mode (desktop): the hero stays on screen while scroll drives it ---- */
-.hero--pinned{ padding:0; height:calc(100vh + 170vh); }
+.hero--pinned{
+  padding:0; height:calc(100vh + 170vh);
+  background:
+    radial-gradient(900px circle at calc(72% - var(--p, 0) * 22%) 42%, rgba(255,253,250,.75), rgba(255,253,250,0) 62%),
+    var(--bg);
+}
 .hero--pinned .hero-sticky{
   position:sticky; top:0; height:100vh; box-sizing:border-box;
   display:flex; flex-direction:column; justify-content:center; padding:92px 0 56px;
 }
+.hero--pinned .hero-ripples{ transform:translate(-50%,-50%) scale(calc(1 + var(--p, 0) * .55)); }
 .hero--pinned .hero-message{ display:block; opacity:0; visibility:hidden; will-change:transform, opacity, filter; }
 .hero--pinned .hero-copy{ will-change:transform, opacity, filter; }
 .hero--pinned .hero-photo .photo-frame-wrap{ width:min(100%, calc((100vh - 210px) * .75)); margin-inline:auto; }
@@ -313,7 +319,7 @@ a:focus-visible, button:focus-visible{
   border:1px solid var(--accent); opacity:.55; border-radius:4px;
   transform:translate(16px, 16px);
 }
-.photo-frame{ position:relative; z-index:1; }
+.photo-frame{ position:relative; z-index:1; isolation:isolate; -webkit-transform:translateZ(0); transform:translateZ(0); }
 .photo-frame::after{                      /* thin inner hairline, like a gallery mat */
   content:''; position:absolute; inset:10px; z-index:2; pointer-events:none;
   border:1px solid rgba(255,253,250,.65); border-radius:inherit;
@@ -570,6 +576,9 @@ a:focus-visible, button:focus-visible{
    Responsive
    =========================================================== */
 @media (max-width: 1024px){
+  .hero-ripples{ width:104%; }
+  .hero-ripples span{ animation-duration:11s; }
+  .photo-frame[data-parallax] .photo-frame-img{ transform:none; }
   .main-nav{ display:none; }
   .hamburger{ display:flex; }
   .header-cta{ display:none; }

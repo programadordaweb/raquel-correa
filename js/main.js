@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const update = () => {
       ticking = false;
+      if (!pinned) { hero.style.removeProperty('--p'); return; }
       const rect = hero.getBoundingClientRect();
       const vh = window.innerHeight;
       const span = pinned ? rect.height - vh : rect.height;
@@ -144,13 +145,13 @@ document.addEventListener('DOMContentLoaded', () => {
       sceneB.querySelector('a').tabIndex = ramp(p, 0.74, 0.9) > 0.6 ? 0 : -1;
     };
     const requestUpdate = () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      if (pinned && !ticking) { ticking = true; requestAnimationFrame(update); }
     };
     const applyMode = () => {
       pinned = pinMQ.matches;
       hero.classList.toggle('hero--pinned', pinned);
-      if (!pinned) { [copy, sceneA, sceneB].forEach(clearScene); hint.style.opacity = ''; }
-      requestUpdate();
+      if (!pinned) { [copy, sceneA, sceneB].forEach(clearScene); hint.style.opacity = ''; hero.style.removeProperty('--p'); }
+      else { ticking = true; requestAnimationFrame(update); }
     };
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
@@ -161,10 +162,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Parallax inside framed photos that opt in (data-parallax) ---------- */
   const parallaxEls = document.querySelectorAll('[data-parallax]');
+  const desktopMQ = window.matchMedia('(min-width: 1025px)');
   if (parallaxEls.length && !reduceMotion) {
     let pTicking = false;
     const updateParallax = () => {
       pTicking = false;
+      if (!desktopMQ.matches) return;
       const vh = window.innerHeight;
       parallaxEls.forEach((el) => {
         const r = el.getBoundingClientRect();
@@ -172,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.setProperty('--py', Math.max(-1, Math.min(1, centre)).toFixed(3));
       });
     };
-    const reqParallax = () => { if (!pTicking) { pTicking = true; requestAnimationFrame(updateParallax); } };
+    const reqParallax = () => { if (desktopMQ.matches && !pTicking) { pTicking = true; requestAnimationFrame(updateParallax); } };
     window.addEventListener('scroll', reqParallax, { passive: true });
     window.addEventListener('resize', reqParallax);
     updateParallax();
