@@ -204,11 +204,14 @@ a:focus-visible, button:focus-visible{
 }
 
 /* ---- Pinned mode (desktop): the hero stays on screen while scroll drives it ---- */
-.hero--pinned{
-  padding:0; height:calc(100vh + 170vh);
-  background:
-    radial-gradient(900px circle at calc(72% - var(--p, 0) * 22%) 42%, rgba(255,253,250,.75), rgba(255,253,250,0) 62%),
-    var(--bg);
+.hero.hero--pinned{ padding:0; }
+.hero--pinned{ height:calc(100vh + 170vh); }
+@media (min-width:1025px){
+  .hero--pinned{
+    background:
+      radial-gradient(900px circle at calc(72% - var(--p, 0) * 22%) 42%, rgba(255,253,250,.75), rgba(255,253,250,0) 62%),
+      var(--bg);
+  }
 }
 .hero--pinned .hero-sticky{
   position:sticky; top:0; height:100vh; box-sizing:border-box;
@@ -572,12 +575,48 @@ a:focus-visible, button:focus-visible{
 .whatsapp-float svg{ width:26px; height:26px; }
 .whatsapp-float:hover{ transform:translateY(-3px) scale(1.05); background:var(--accent-dark); }
 
+/* Short phones (e.g. 360x640): give the photo more room, trim the text */
+@media (max-width:1024px) and (max-height:720px){
+  .hero--pinned .hero-sticky{ padding-top:88px; }
+  .hero--pinned .hero-copy .hero-eyebrow, .hero--pinned .hero-message .hero-eyebrow{ display:none; }
+  .hero--pinned .hero-title{ font-size:1.5rem; margin-bottom:14px; }
+  .hero--pinned .hero-message-text{ font-size:1.4rem; margin-bottom:16px; }
+  .hero--pinned .frame-badge{ display:none; }
+  .hero--pinned .hero-photo{ margin-bottom:16px; }
+  .hero--pinned .hero-photo .photo-frame-wrap{
+    width:min(78vw, calc((100vh - 345px) * .75));
+    width:min(78vw, calc((100svh - 345px) * .75));
+  }
+}
+
 /* ===========================================================
    Responsive
    =========================================================== */
 @media (max-width: 1024px){
   .hero-ripples{ width:104%; }
   .hero-ripples span{ animation-duration:11s; }
+
+  /* Pinned hero on phones/tablets (portrait): same scroll story, stacked layout */
+  .hero--pinned{ height:calc(100vh + 150vh); height:calc(100svh + 150svh); }
+  .hero--pinned .hero-sticky{ height:100vh; height:100svh; padding:98px 0 26px; justify-content:flex-start; }
+  .hero--pinned .hero-grid{ gap:0; align-content:start; }
+  .hero--pinned .hero-photo{ max-width:none; margin:0 auto 22px; }
+  .hero--pinned .hero-photo .photo-frame-wrap{
+    width:min(78vw, calc((100vh - 400px) * .75));
+    width:min(78vw, calc((100svh - 400px) * .75));
+  }
+  .hero--pinned .hero-copy, .hero--pinned .hero-message{ align-self:start; }
+  .hero--pinned .hero-title{ font-size:1.75rem; margin-bottom:16px; }
+  .hero--pinned .hero-text{ display:none; }
+  .hero--pinned .hero-message-text{ font-size:1.6rem; margin-bottom:20px; }
+  .hero--pinned .photo-frame-wrap::before{
+    transform:translate(calc(10px + var(--p, 0) * 14px), calc(10px + var(--p, 0) * 14px));
+  }
+  .hero--pinned .hero-ripples{ transform:translate(-50%,-50%) scale(calc(1 + var(--p, 0) * .25)); }
+  .hero--pinned .hero-actions{ gap:10px; flex-wrap:nowrap; }
+  .hero--pinned .hero-actions .btn{ flex:1; padding:13px 10px; font-size:.78rem; letter-spacing:.03em; }
+  .hero--pinned .hero-message .btn{ padding:13px 24px; }
+  .hero--pinned .scroll-hint{ display:none; }
   .photo-frame[data-parallax] .photo-frame-img{ transform:none; }
   .main-nav{ display:none; }
   .hamburger{ display:flex; }

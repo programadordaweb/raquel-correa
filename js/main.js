@@ -106,7 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const sceneA = hero.querySelector('[data-scene="a"]');
     const sceneB = hero.querySelector('[data-scene="b"]');
     const hint = hero.querySelector('.scroll-hint');
-    const pinMQ = window.matchMedia('(min-width: 1025px) and (min-height: 620px)');
+    const sticky = hero.querySelector('.hero-sticky');
+    // desktop pins on wide screens; phones/tablets pin in portrait (stacked layout)
+    const deskMQ = window.matchMedia('(min-width: 1025px) and (min-height: 620px)');
+    const phoneMQ = window.matchMedia('(max-width: 1024px) and (min-height: 560px) and (orientation: portrait)');
     let pinned = false;
     let ticking = false;
 
@@ -115,12 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const ramp = (p, a, b) => ease(clamp((p - a) / (b - a)));
 
     // vis: 0..1 visibility; side: +1 entering from below, -1 leaving upwards
-    const showScene = (el, vis, side) => {
+    const showScene = (el, vis, side, blur) => {
       el.style.opacity = vis.toFixed(3);
       el.style.visibility = vis < 0.02 ? 'hidden' : 'visible';
       el.style.pointerEvents = vis > 0.6 ? 'auto' : 'none';
       el.style.transform = 'translate3d(0,' + (side * (1 - vis) * 38).toFixed(1) + 'px,0)';
-      el.style.filter = vis < 0.99 ? 'blur(' + ((1 - vis) * 9).toFixed(1) + 'px)' : 'none';
+      el.style.filter = blur && vis < 0.99 ? 'blur(' + ((1 - vis) * blur).toFixed(1) + 'px)' : 'none';
     };
     const clearScene = (el) => {
       ['opacity', 'visibility', 'pointerEvents', 'transform', 'filter'].forEach((k) => { el.style[k] = ''; });
@@ -130,17 +133,17 @@ document.addEventListener('DOMContentLoaded', () => {
       ticking = false;
       if (!pinned) { hero.style.removeProperty('--p'); return; }
       const rect = hero.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const span = pinned ? rect.height - vh : rect.height;
+      const span = rect.height - sticky.offsetHeight;
       const p = clamp(-rect.top / Math.max(1, span));
+      const blur = deskMQ.matches ? 9 : 0; // blur is only worth its cost on desktop
       hero.style.setProperty('--p', p.toFixed(4));
 
       if (!pinned) return;
-      showScene(copy, 1 - ramp(p, 0.18, 0.4), -1);
+      showScene(copy, 1 - ramp(p, 0.18, 0.4), -1, blur);
       const aIn = ramp(p, 0.34, 0.5);
       const aOut = 1 - ramp(p, 0.64, 0.78);
-      showScene(sceneA, Math.min(aIn, aOut), p < 0.58 ? 1 : -1);
-      showScene(sceneB, ramp(p, 0.74, 0.9), 1);
+      showScene(sceneA, Math.min(aIn, aOut), p < 0.58 ? 1 : -1, blur);
+      showScene(sceneB, ramp(p, 0.74, 0.9), 1, blur);
       hint.style.opacity = (1 - ramp(p, 0, 0.08)).toFixed(3);
       sceneB.querySelector('a').tabIndex = ramp(p, 0.74, 0.9) > 0.6 ? 0 : -1;
     };
@@ -148,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (pinned && !ticking) { ticking = true; requestAnimationFrame(update); }
     };
     const applyMode = () => {
-      pinned = pinMQ.matches;
+      pinned = deskMQ.matches || phoneMQ.matches;
       hero.classList.toggle('hero--pinned', pinned);
       if (!pinned) { [copy, sceneA, sceneB].forEach(clearScene); hint.style.opacity = ''; hero.style.removeProperty('--p'); }
       else { ticking = true; requestAnimationFrame(update); }
@@ -156,7 +159,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
-    pinMQ.addEventListener('change', applyMode);
+    deskMQ.addEventListener('change', applyMode);
+    phoneMQ.addEventListener('change', applyMode);
     applyMode();
   }
 
