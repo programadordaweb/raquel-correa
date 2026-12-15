@@ -85,27 +85,49 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="inicio">
-  <div class="container hero-grid">
-    <div class="hero-copy reveal-in">
-      <p class="hero-eyebrow">PSICOLOGIA</p>
-      <h1 class="hero-title">Quando tudo parece confuso, encontrar espaço para pensar também é cuidado.</h1>
-      <p class="hero-text">Um espaço de escuta, acolhimento e reflexão para olhar com mais atenção para aquilo que acontece dentro de você.</p>
-      <div class="hero-actions">
-        <a href="#psicologia" class="btn btn-primary">Conheça meu trabalho</a>
-        <a href="#contato" class="btn btn-outline">Entre em contato</a>
+  <div class="hero-sticky">
+    <div class="container hero-grid">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">PSICOLOGIA</p>
+          <h1 class="hero-title">Quando tudo parece confuso, encontrar espaço para pensar também é cuidado.</h1>
+          <p class="hero-text">Um espaço de escuta, acolhimento e reflexão para olhar com mais atenção para aquilo que acontece dentro de você.</p>
+          <div class="hero-actions">
+            <a href="#psicologia" class="btn btn-primary">Conheça meu trabalho</a>
+            <a href="#contato" class="btn btn-outline">Entre em contato</a>
+          </div>
+        </div>
+
+        <!-- Scroll scenes (shown only while the hero is pinned on desktop) -->
+        <div class="hero-message" data-scene="a" aria-hidden="true">
+          <p class="hero-eyebrow">CLAREZA</p>
+          <p class="hero-message-text">Dar nome ao que sentimos também pode trazer clareza.</p>
+        </div>
+        <div class="hero-message" data-scene="b" aria-hidden="true">
+          <p class="hero-eyebrow">ACOLHIMENTO</p>
+          <p class="hero-message-text">Clareza também começa quando encontramos espaço para olhar para dentro.</p>
+          <a href="https://wa.me/5551993267629?text=Ol%C3%A1%2C%20Raquel!%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" class="btn btn-primary" tabindex="-1">Agendar atendimento</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="hero-ripples" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span></div>
+        <div class="photo-frame-wrap photo-frame-wrap--arch">
+          <div class="photo-frame photo-frame--hero photo-frame--arch">
+            <img src="assets/foto-hero.jpg" alt="Raquel Corrêa, psicóloga" class="photo-frame-img">
+          </div>
+          <div class="frame-badge">
+            <span class="frame-badge-name">Raquel Corrêa</span>
+            <span class="frame-badge-role">Psicóloga · CRP 07/29931</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="hero-photo reveal-in">
-      <div class="photo-frame photo-frame--hero">
-        <img src="assets/foto-hero.jpg" alt="Raquel Corrêa, psicóloga" class="photo-frame-img">
-      </div>
+    <div class="scroll-hint" id="scrollHint">
+      <span></span>
+      Role para baixo
     </div>
-  </div>
-
-  <div class="scroll-hint">
-    <span></span>
-    role scroll
   </div>
 </section>
 
@@ -120,8 +142,17 @@
       <p class="section-lead">Cada pessoa possui uma história, sentimentos, experiências e formas diferentes de enxergar a vida. A psicoterapia pode ser um espaço para olhar para tudo isso com mais atenção, respeito e acolhimento.</p>
     </div>
     <div class="sobre-photo reveal">
-      <div class="photo-frame">
-        <img src="assets/foto-sobre.jpg" alt="Raquel Corrêa, psicóloga, sorrindo" class="photo-frame-img">
+      <div class="photo-frame-wrap photo-frame-wrap--mat">
+        <div class="photo-frame" data-parallax>
+          <img src="assets/foto-sobre.jpg" alt="Raquel Corrêa, psicóloga, sorrindo" class="photo-frame-img">
+        </div>
+        <div class="frame-seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="sealPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+            <text><textPath href="#sealPath">RAQUEL CORRÊA · PSICÓLOGA · CRP 07/29931 · </textPath></text>
+          </svg>
+          <span class="frame-seal-mark"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -218,33 +249,33 @@
   <div class="container">
     <p class="eyebrow reveal">ATENDIMENTO</p>
     <h2 class="section-title reveal">Como posso ajudar.</h2>
-    <p class="section-lead reveal">Estrutura pronta para receber as informações oficiais sobre os serviços oferecidos.</p>
+    <p class="section-lead reveal">Acompanhamento para crianças, adolescentes, adultos e casais, com escuta qualificada e atenção à singularidade de cada pessoa.</p>
 
     <div class="cards-grid">
       <div class="service-card reveal">
         <span class="service-number">01</span>
-        <h3>Atendimento psicológico</h3>
-        <p><!-- EDITÁVEL --> [Descrição a confirmar]</p>
+        <h3>Psicoterapia infantil</h3>
+        <p>Atendimento voltado às necessidades emocionais e comportamentais da criança, considerando seu desenvolvimento, suas relações familiares e seu contexto escolar. O trabalho busca favorecer a expressão das emoções, o desenvolvimento de habilidades socioemocionais e a construção de recursos para lidar com as dificuldades do cotidiano, com participação e orientação aos responsáveis quando necessário.</p>
       </div>
       <div class="service-card reveal">
         <span class="service-number">02</span>
-        <h3>Psicopedagogia</h3>
-        <p><!-- EDITÁVEL, caso confirmada --> [A confirmar]</p>
+        <h3>Psicoterapia para adolescentes</h3>
+        <p>Um espaço de escuta e acolhimento para compreender os desafios dessa fase, trabalhando questões como identidade, autoestima, ansiedade, relacionamentos, autonomia, conflitos familiares e dificuldades emocionais.</p>
       </div>
       <div class="service-card reveal">
         <span class="service-number">03</span>
-        <h3>Públicos atendidos</h3>
-        <p><!-- EDITÁVEL --> [A confirmar]</p>
+        <h3>Psicoterapia para adultos</h3>
+        <p>Atendimento direcionado ao autoconhecimento, à compreensão de padrões de comportamento e relacionamento e ao manejo de questões como ansiedade, insegurança, sobrecarga emocional, dificuldades interpessoais e momentos de transição. O processo terapêutico busca promover maior consciência, autonomia e qualidade de vida.</p>
       </div>
       <div class="service-card reveal">
         <span class="service-number">04</span>
-        <h3>Modalidades</h3>
-        <p><!-- EDITÁVEL: presencial / online --> [A confirmar]</p>
+        <h3>Terapia de casal</h3>
+        <p>Um espaço para que o casal compreenda sua dinâmica de relacionamento, identifique padrões de comunicação, trabalhe conflitos e desenvolva formas mais saudáveis de lidar com as diferenças. O objetivo é favorecer o diálogo, a compreensão mútua e decisões mais conscientes sobre a relação.</p>
       </div>
       <div class="service-card reveal">
         <span class="service-number">05</span>
-        <h3>Outras áreas de atuação</h3>
-        <p><!-- EDITÁVEL --> [A confirmar]</p>
+        <h3>Psicologia organizacional e eventos corporativos</h3>
+        <p>Desenvolvimento de palestras, rodas de conversa e ações voltadas à saúde mental, ao bem-estar e às relações no ambiente de trabalho. Os temas podem incluir estresse, inteligência emocional, qualidade de vida, comunicação, relacionamentos interpessoais e prevenção do adoecimento emocional, conforme as necessidades da organização.</p>
       </div>
     </div>
   </div>

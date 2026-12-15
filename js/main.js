@@ -2,8 +2,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Loader ---------- */
   const loader = document.getElementById('loader');
+  let playHero = null; // set below once the hero is initialised
   window.addEventListener('load', () => {
-    setTimeout(() => loader.classList.add('is-hidden'), 350);
+    setTimeout(() => {
+      loader.classList.add('is-hidden');
+      if (playHero) setTimeout(playHero, 250);
+    }, 350);
   });
 
   /* ---------- Footer year ---------- */
@@ -65,6 +69,113 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0.5 });
     fraseObserver.observe(fraseEl);
+  }
+
+
+  /* =========================================================
+     HERO — entrance + scroll-driven scenes
+     Desktop: the hero stays pinned while scroll moves through
+     three scenes (intro -> clarity -> invitation) and the photo
+     frame breathes. Tablet/phone: no pinning, only the entrance.
+     ========================================================= */
+  const hero = document.getElementById('inicio');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hero && !reduceMotion) {
+    const title = hero.querySelector('.hero-title');
+    const text = title.textContent.trim();
+    title.setAttribute('aria-label', text);
+    title.textContent = '';
+    text.split(/\s+/).forEach((word, i, all) => {
+      const w = document.createElement('span');
+      w.className = 'w';
+      w.setAttribute('aria-hidden', 'true');
+      const wi = document.createElement('span');
+      wi.className = 'wi';
+      wi.style.setProperty('--i', i);
+      wi.textContent = word;
+      w.appendChild(wi);
+      title.appendChild(w);
+      if (i < all.length - 1) title.appendChild(document.createTextNode(' '));
+    });
+    hero.classList.add('hero-js');
+    playHero = () => hero.classList.add('is-playing');
+    setTimeout(playHero, 4000); // safety net if the load event is delayed
+
+    const copy = hero.querySelector('.hero-copy');
+    const sceneA = hero.querySelector('[data-scene="a"]');
+    const sceneB = hero.querySelector('[data-scene="b"]');
+    const hint = hero.querySelector('.scroll-hint');
+    const pinMQ = window.matchMedia('(min-width: 1025px) and (min-height: 620px)');
+    let pinned = false;
+    let ticking = false;
+
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const ease = (t) => t * t * (3 - 2 * t);
+    const ramp = (p, a, b) => ease(clamp((p - a) / (b - a)));
+
+    // vis: 0..1 visibility; side: +1 entering from below, -1 leaving upwards
+    const showScene = (el, vis, side) => {
+      el.style.opacity = vis.toFixed(3);
+      el.style.visibility = vis < 0.02 ? 'hidden' : 'visible';
+      el.style.pointerEvents = vis > 0.6 ? 'auto' : 'none';
+      el.style.transform = 'translate3d(0,' + (side * (1 - vis) * 38).toFixed(1) + 'px,0)';
+      el.style.filter = vis < 0.99 ? 'blur(' + ((1 - vis) * 9).toFixed(1) + 'px)' : 'none';
+    };
+    const clearScene = (el) => {
+      ['opacity', 'visibility', 'pointerEvents', 'transform', 'filter'].forEach((k) => { el.style[k] = ''; });
+    };
+
+    const update = () => {
+      ticking = false;
+      const rect = hero.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const span = pinned ? rect.height - vh : rect.height;
+      const p = clamp(-rect.top / Math.max(1, span));
+      hero.style.setProperty('--p', p.toFixed(4));
+
+      if (!pinned) return;
+      showScene(copy, 1 - ramp(p, 0.18, 0.4), -1);
+      const aIn = ramp(p, 0.34, 0.5);
+      const aOut = 1 - ramp(p, 0.64, 0.78);
+      showScene(sceneA, Math.min(aIn, aOut), p < 0.58 ? 1 : -1);
+      showScene(sceneB, ramp(p, 0.74, 0.9), 1);
+      hint.style.opacity = (1 - ramp(p, 0, 0.08)).toFixed(3);
+      sceneB.querySelector('a').tabIndex = ramp(p, 0.74, 0.9) > 0.6 ? 0 : -1;
+    };
+    const requestUpdate = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    const applyMode = () => {
+      pinned = pinMQ.matches;
+      hero.classList.toggle('hero--pinned', pinned);
+      if (!pinned) { [copy, sceneA, sceneB].forEach(clearScene); hint.style.opacity = ''; }
+      requestUpdate();
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    pinMQ.addEventListener('change', applyMode);
+    applyMode();
+  }
+
+  /* ---------- Parallax inside framed photos that opt in (data-parallax) ---------- */
+  const parallaxEls = document.querySelectorAll('[data-parallax]');
+  if (parallaxEls.length && !reduceMotion) {
+    let pTicking = false;
+    const updateParallax = () => {
+      pTicking = false;
+      const vh = window.innerHeight;
+      parallaxEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const centre = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        el.style.setProperty('--py', Math.max(-1, Math.min(1, centre)).toFixed(3));
+      });
+    };
+    const reqParallax = () => { if (!pTicking) { pTicking = true; requestAnimationFrame(updateParallax); } };
+    window.addEventListener('scroll', reqParallax, { passive: true });
+    window.addEventListener('resize', reqParallax);
+    updateParallax();
   }
 
 });
